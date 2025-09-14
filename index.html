@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+  <meta charset="UTF-8">
+  <title>Semak Status Peperiksaan</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif; 
+      padding: 20px; 
+      background: #f5f7fa;
+    }
+    h2 {
+      color: #2c3e50;
+    }
+    label {
+      display: block;
+      margin: 8px 0;
+    }
+    input {
+      margin-left: 10px;
+      padding: 5px;
+      width: 80px;
+    }
+    button {
+      margin-top: 15px;
+      padding: 8px 15px;
+      background: #3498db;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+    button:hover {
+      background: #2980b9;
+    }
+    .result {
+      margin-top: 20px;
+      padding: 15px;
+      border: 1px solid #ccc;
+      background: #fff;
+      border-radius: 5px;
+    }
+  </style>
+</head>
+<body>
+  <h2>FORM SEMAK STATUS PEPERIKSAAN PELAJAR</h2>
+
+  <label>Bahasa Melayu: <input type="number" id="bm"></label>
+  <label>Bahasa Inggeris: <input type="number" id="bi"></label>
+  <label>Matematik: <input type="number" id="math"></label>
+  <label>Sejarah: <input type="number" id="sej"></label>
+
+  <button onclick="kira()">Kira Keputusan</button>
+
+  <div id="output" class="result"></div>
+
+  <script>
+    function kira() {
+      let bm = parseFloat(document.getElementById("bm").value) || 0;
+      let bi = parseFloat(document.getElementById("bi").value) || 0;
+      let math = parseFloat(document.getElementById("math").value) || 0;
+      let sej = parseFloat(document.getElementById("sej").value) || 0;
+
+      let total = bm + bi + math + sej;
+      let avrg = total / 4;
+      let gred = "";
+
+      if (avrg >= 90) gred = "A+";
+      else if (avrg >= 80) gred = "A";
+      else if (avrg >= 70) gred = "B";
+      else if (avrg >= 60) gred = "C";
+      else if (avrg >= 50) gred = "D";
+      else if (avrg >= 40) gred = "E";
+      else gred = "F";
+
+      let status = (avrg >= 40 && bm >= 40 && sej >= 40) ? 
+        "✅ LULUS 😁👍" : "❌ GAGAL 🤣🫵 NOOB";
+
+      document.getElementById("output").innerHTML = `
+        <b>Jumlah Markah:</b> ${total}<br>
+        <b>Purata Markah:</b> ${avrg.toFixed(2)}<br>
+        <b>Gred:</b> ${gred}<br>
+        <b>Status:</b> ${status}
+      `;
+    }
+  </script>
+</body>
+</html>
